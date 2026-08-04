@@ -1,33 +1,35 @@
 import type { Metadata, Viewport } from "next"
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google"
+import { Archivo, Quicksand } from "next/font/google"
 import "./globals.css"
 
-const spaceGrotesk = Space_Grotesk({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-display",
+  weight: ["600", "700", "800", "900"],
   display: "swap",
 })
 
-const jetbrainsMono = JetBrains_Mono({
+const quicksand = Quicksand({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-sans",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 })
 
 export const metadata: Metadata = {
-  title: "Flutter & Mobile Developer | Cross-Platform Engineer",
+  title: "Ahmed Hytham | Flutter Developer",
   description:
-    "Portfolio of a Flutter & Mobile Software Engineer crafting high-performance cross-platform mobile experiences with Dart, Firebase, and clean architecture.",
-  keywords: ["Flutter", "Dart", "Mobile Developer", "Cross-Platform", "Firebase", "BLoC"],
+    "Portfolio of Ahmed Hytham, a Flutter developer with proven experience building scalable, cross-platform mobile applications with clean architecture.",
+  keywords: ["Ahmed Hytham", "Flutter", "Dart", "Mobile Developer", "Cross-Platform", "Firebase", "BLoC"],
   openGraph: {
-    title: "Flutter & Mobile Developer",
-    description: "Crafting high-performance cross-platform mobile experiences.",
+    title: "Ahmed Hytham | Flutter Developer",
+    description: "Building scalable cross-platform mobile applications.",
     type: "website",
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0a0e17",
+  themeColor: "#262322",
   colorScheme: "dark",
 }
 
@@ -37,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} bg-background`}>
+    <html lang="en" className={`${archivo.variable} ${quicksand.variable} bg-background`}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   )

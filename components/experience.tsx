@@ -1,34 +1,34 @@
-import { timeline } from "@/lib/data"
-import { SectionHeading } from "@/components/section-heading"
+import Image from "next/image"
+import { experience } from "@/lib/data"
 
 export function Experience() {
   return (
-    <section id="experience" className="px-5 py-20 md:py-28">
-      <div className="mx-auto max-w-3xl">
-        <SectionHeading
-          eyebrow="Journey"
-          title="Experience & Milestones"
-          description="Production deployments, client projects, and the architectural work behind them."
-        />
+    <section id="experience" className="mx-auto max-w-6xl px-6 py-16 md:py-24">
+      <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+        <div>
+          <div className="relative aspect-[3/4] w-full max-w-sm overflow-hidden rounded-2xl border border-border md:max-w-md">
+            <Image
+              src="/code.png"
+              alt="Colorful source code on a dark screen"
+              fill
+              sizes="(max-width: 768px) 100vw, 28rem"
+              className="object-cover"
+            />
+          </div>
+        </div>
 
-        <ol className="mt-14 relative border-l border-border pl-8">
-          {timeline.map((item) => (
-            <li key={item.year} className="relative pb-10 last:pb-0">
-              <span
-                className="absolute -left-[calc(2rem+1px)] flex h-4 w-4 -translate-x-1/2 items-center justify-center rounded-full border-2 border-accent bg-background"
-                aria-hidden="true"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              </span>
-              <p className="font-mono text-xs text-accent">{item.year}</p>
-              <h3 className="mt-1 text-lg font-semibold tracking-tight">{item.title}</h3>
-              <p className="text-sm text-muted-foreground">{item.org}</p>
-              <p className="mt-2 text-pretty leading-relaxed text-muted-foreground">
-                {item.description}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <div>
+          <h2 className="display-heading text-5xl sm:text-6xl md:text-7xl">Work Experience</h2>
+
+          <div className="mt-10 flex flex-col gap-8">
+            {experience.map((item) => (
+              <div key={item.title}>
+                <h3 className="font-display text-2xl font-bold md:text-3xl">{item.title}</h3>
+                <p className="mt-1 text-lg text-muted-foreground">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )

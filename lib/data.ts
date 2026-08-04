@@ -1,108 +1,76 @@
-export const projects = [
+export const profile = {
+  name: "Ahmed Hytham",
+  role: "Flutter Developer",
+  email: "ahmedhytham2121@gmail.com",
+  phone: "01008233522",
+  bio: "Hello, I'm Ahmed Hytham. Dedicated aspirant with proven experience building scalable Flutter applications. Proficient in cross-platform mobile development, cloud integrations, with a strong commitment to writing clean, high-performance code for real-world solutions.",
+}
+
+export const nav = [
+  { label: "My Work", href: "#my-work" },
+  { label: "Work Experience", href: "#experience" },
+  { label: "Education", href: "#education" },
+  { label: "About Me", href: "#about" },
+]
+
+export const education = {
+  school: "New Cairo Technological University",
+  period: "Software Engineer 2021 - 2025",
+  degree: "Bachelor of Information and Communication Technology",
+}
+
+export const experience = [
   {
-    title: "Estatly",
-    category: "Real Estate & Property App",
-    tagline: "Browse, save, and tour properties with real-time listings.",
-    image: "/app-realestate.png",
-    features: [
-      "Offline caching for instant listing browsing",
-      "Map clustering with 60fps smooth scrolling",
-      "Push notifications for saved-search alerts",
-    ],
-    tech: ["Flutter", "Dart", "BLoC", "Firebase", "Google Maps"],
-    links: {
-      demo: "#",
-      github: "#",
-      store: "#",
-    },
+    title: "Personal Job",
+    detail: "Hardware/Software Support",
   },
   {
-    title: "Kartly",
-    category: "E-Commerce Mobile Engine",
-    tagline: "A blazing-fast shopping experience with secure checkout.",
-    image: "/app-ecommerce.png",
-    features: [
-      "Optimistic cart updates with local persistence",
-      "Stripe payment integration & order tracking",
-      "Responsive UI across phones and tablets",
-    ],
-    tech: ["Flutter", "GetX", "Node.js", "Stripe", "REST API"],
-    links: {
-      demo: "#",
-      github: "#",
-      store: "#",
-    },
-  },
-  {
-    title: "Pulse Fit",
-    category: "Health & Fitness Tracker",
-    tagline: "Track workouts, nutrition, and progress in one place.",
-    image: "/app-fitness.png",
-    features: [
-      "HealthKit & Google Fit native integration",
-      "Local SQLite storage with background sync",
-      "Custom animated charts and progress rings",
-    ],
-    tech: ["Flutter", "Riverpod", "SQLite", "Firebase", "Clean Arch"],
-    links: {
-      demo: "#",
-      github: "#",
-      store: "#",
-    },
+    title: "Ithraa' AL-Dammam Real Estate",
+    detail: "Flutter Developer (2025)",
   },
 ]
 
-export const skillGroups = [
-  {
-    title: "Core Mobile",
-    icon: "smartphone",
-    skills: ["Flutter", "Dart", "Cross-Platform Optimization", "Native Integration"],
-  },
-  {
-    title: "State & Architecture",
-    icon: "layers",
-    skills: ["BLoC", "Provider", "Riverpod", "Clean Architecture", "MVVM"],
-  },
-  {
-    title: "Backend & Data",
-    icon: "database",
-    skills: ["Firebase Suite", "REST APIs", "SQL", "Hive / SQLite"],
-  },
-  {
-    title: "DevOps & Tools",
-    icon: "git-branch",
-    skills: ["Git", "App Store & Play Publishing", "CI/CD Pipelines"],
-  },
-] as const
-
-export const stats = [
-  { value: "2+", label: "Years Mobile Dev" },
-  { value: "6+", label: "Production Apps Published" },
-  { value: "100%", label: "Clean & Scalable Code" },
+export const skills = [
+  "Problem Solving",
+  "Dart/Flutter",
+  "State Management (Bloc/Cubit)",
+  "Design Patterns | Clean Architecture (MVVM & MVP)",
+  "FCM | Local Notifications",
+  "Dio | Restful APIs",
+  "Payments",
+  "Agile",
 ]
 
-export const timeline = [
+export const tools = ["Git/GitHub", "Firebase", "Visual Studio Code", "Android Studio", "Postman"]
+
+export type ProjectShot = {
+  image: string
+  caption: string
+}
+
+export type Project = {
+  name: string
+  platforms: string
+  shots: ProjectShot[]
+}
+
+export const projects: Project[] = [
   {
-    year: "2025",
-    title: "Senior Flutter Engineer",
-    org: "Freelance / Client Projects",
-    description:
-      "Led architecture and delivery of production apps across real estate and e-commerce verticals, shipping to both the App Store and Google Play.",
+    name: "Ithraa' AL-Dammam",
+    platforms: "iOS & Android",
+    shots: [
+      { image: "/ithraa-1.png", caption: "Complex UI" },
+      { image: "/ithraa-2.png", caption: "FCM" },
+      { image: "/ithraa-3.png", caption: "Payments" },
+    ],
   },
   {
-    year: "2024",
-    title: "Mobile App Developer",
-    org: "Startup Studio",
-    description:
-      "Built cross-platform apps from scratch using Flutter and Firebase, establishing CI/CD pipelines and reusable design systems.",
-  },
-  {
-    year: "2023",
-    title: "Started Flutter Journey",
-    org: "Independent",
-    description:
-      "Dove into Dart and Flutter, mastering state management patterns and clean architecture through hands-on projects.",
+    name: "MedCare",
+    platforms: "Flutter",
+    shots: [
+      { image: "/medcare-1.png", caption: "Local Notifications" },
+      { image: "/medcare-2.png", caption: "State Management" },
+      { image: "/medcare-3.png", caption: "Firebase Auth" },
+    ],
   },
 ]
-
-export const techBadges = ["Flutter", "Dart", "BLoC / Provider", "Firebase", "REST APIs"]

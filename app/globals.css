@@ -15,34 +15,33 @@
   --color-ring: var(--ring);
 
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
 
-  --radius-lg: 0.875rem;
-  --radius-xl: 1.25rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
 }
 
 :root {
-  /* Dark slate base */
-  --background: oklch(0.16 0.02 250);
-  --foreground: oklch(0.96 0.01 240);
+  /* Near-black monochrome base */
+  --background: oklch(0.15 0.004 240);
+  --foreground: oklch(0.98 0 0);
 
-  --card: oklch(0.2 0.025 250);
-  --card-foreground: oklch(0.96 0.01 240);
+  --card: oklch(0.2 0.005 240);
+  --card-foreground: oklch(0.98 0 0);
 
-  --muted: oklch(0.26 0.02 250);
-  --muted-foreground: oklch(0.68 0.02 245);
+  --muted: oklch(0.28 0.005 240);
+  --muted-foreground: oklch(0.72 0.004 240);
 
-  --border: oklch(0.32 0.03 250);
+  --border: oklch(0.34 0.005 240);
 
-  /* Flutter blue */
-  --primary: oklch(0.55 0.16 245);
-  --primary-foreground: oklch(0.98 0.01 240);
+  /* White as the "brand" accent in this monochrome design */
+  --primary: oklch(0.98 0 0);
+  --primary-foreground: oklch(0.15 0.004 240);
 
-  /* Cyan neon accent */
-  --accent: oklch(0.82 0.14 200);
-  --accent-foreground: oklch(0.16 0.02 250);
+  --accent: oklch(0.75 0.004 240);
+  --accent-foreground: oklch(0.15 0.004 240);
 
-  --ring: oklch(0.82 0.14 200);
+  --ring: oklch(0.98 0 0);
 }
 
 @layer base {
@@ -59,12 +58,21 @@
   }
 }
 
-@utility glow-accent {
-  box-shadow: 0 0 0 1px color-mix(in oklch, var(--accent) 30%, transparent),
-    0 0 24px -4px color-mix(in oklch, var(--accent) 45%, transparent);
+/* Soft top-left vignette lighting like the Canva deck */
+@utility stage {
+  background:
+    radial-gradient(
+      120% 90% at 15% 0%,
+      color-mix(in oklch, var(--foreground) 9%, transparent) 0%,
+      transparent 55%
+    ),
+    var(--background);
 }
 
-@utility glass {
-  background: color-mix(in oklch, var(--card) 70%, transparent);
-  backdrop-filter: blur(12px);
+@utility display-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  text-transform: uppercase;
 }
